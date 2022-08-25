@@ -1,9 +1,7 @@
-# Overview
-
-## Speckle at Heart
+# Speckle at Heart
 The system is based on **[Speckle](https://speckle.systems/)** platform, which is an independent, object based real-time version control for BIM & CAD data. Following is a basic introduction to Speckle terminology that will be used throughout this document.
 
-### Speckle Web App
+## Speckle Web App
 > from [Speckle Docs](https://speckle.guide/#speckle-web-app):  
 The Speckle Web App lets you manage and coordinate your data directly from your web browser. It includes a management interface to help you administer your various streams and a 3D model viewer to let see your projects.
 
@@ -11,15 +9,15 @@ The Speckle Web App lets you manage and coordinate your data directly from your 
 
 Some operations such as users management, and reverting a project to an earlier status can be done through this interface. Other tasks like adding or removing projects are also possible through the Web App, but can also be done directly from inside the Grasshopper as well.
 
-### Streams, Branches, Commits
+## Streams, Branches, Commits
 These are the organizational elements of *Speckle* that are extensively used in this project. (Read more about [Streams, Branches, Commits](https://speckle.guide/user/concepts.html#streams-branches-and-commits) in *Speckle Docs*.)
 
-#### Streams
+### Streams
 > The main data structure in Speckle is the stream. A stream is simply a collection of data with some additional information to help you manage and retrieve them.
 
 In this system, there is one stream, named **"Sheets"**, for all the nested sheets, and each machining project has a dedicated stream, named after the project, that holds all the `Part`s, and metadata (such as deadlines) of that project.
 
-#### Branches
+### Branches
 > Branches give you an extra layer of organisation within a stream. Speckle users frequently use branches to carry out parallel studies / design options.
 
 - The ***sheets stream*** has two main branches, **queue**, and **done**, each of them having multiple sub-branches for each different material and thickness.
@@ -32,20 +30,20 @@ In this system, there is one stream, named **"Sheets"**, for all the nested shee
 
 ![Project Branches](./assets/PrjBranches.png "Project Branches")
 
-#### Commits
+### Commits
 > Commits are essentially a snapshot of your data - a point in time where you have "committed" your changes. They allow you to track the changes in your stream and easily see who changed what and when.
 
-### Base Object
+## Base Object
 >  The `Base` object is the building block of Speckle data. It is a dynamic object that is the "base" of all other Speckle objects.
 
 Read more about [Base Object](https://speckle.guide/user/concepts-advanced.html#the-base-object-%F0%9F%9F%A6)  in *Speckle Docs*.
 
 
 
-## Speckle, Extended
+# Speckle, Extended
 In order to help utilize the *Speckle* system in this project, a set of custom tools and plugins has been developed.
 
-### BCF Kit
+## BCF Kit
 > In short - Speckle Kits are custom translators to get data to (and from) Speckle's native object model.
 
 For this project, a custom kit named `BCF Kit` has been developed that adds a few custom `Base` objects. The plugins that have been developed do not depend on these custom types and therefore, it is not necessary to use the `BCF kit`, but using it makes the workflow more convenient and a more robust.
@@ -84,17 +82,17 @@ It is an extended `Base` object that represents a sheet with a specific material
   ![BCF_Sheet in Web App](./assets/BCF_Sheet.png "BCF_Sheet in Web App")
 
 
-### Speckle Query System
+## Speckle Query System
 *Speckle* uses a query language called **GraphQL** at its core, that enables running efficient queries on the data. To utilize this functionality, a plugin has been developed that let's any user run *GraphQL* queries from inside the Grasshopper with ease.
 
 ![Query System](./assets/QuerySystem.png "Speckle Query System")
 
 
-### BCF Plugin
+## BCF Plugin
 **BCF Plugin** is a Grasshopper plugin based on *Speckle Grasshopper Connector* that adds some extra functionalities like creating machining `Project`s and `Part`s.
 
 
-### GH Interfaces
+## GH Interfaces
 The main interface for this system is a set of Grasshopper *definitions*. They are developed based on the standard workflow for this system, and yet let's the user to easily hack and modify the workflow and adjust it to the particular needs. The flexibility in modifying the workflow that a graphical programming language like grasshopper provides to the user is a necessary part of this project, although this way of interfacing might not be as convenient as a GUI windows application.
 
 ![GH Interfaces](./assets/GHInterfaces "GH Interfaces")

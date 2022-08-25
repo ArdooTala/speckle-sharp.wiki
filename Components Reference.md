@@ -1,8 +1,6 @@
-# Components Reference
+# Speckle Query System
 
-## Speckle Query System
-
-### Query Parameter
+## Query Parameter
 This component creates a single criteria for the query. Multiple of this component can be used to query for multiple parameters, in which case, all the criteria are combined using **AND** operator.
 
 ![Query Param Component](./assets/QueryParamComponent.png "Query Param Component")
@@ -15,7 +13,7 @@ This component creates a single criteria for the query. Multiple of this compone
 | **Value Type(T)** <br> *Type of the property. (0: text Value, 1: Numerical Value)*
 
 
-### Query Layer
+## Query Layer
 This component is used to combine multiple query criteria together and extract specific fields from the query result.
 
 ![Query Param Component](./assets/QueryLayerComponent.png "Query Param Component")
@@ -28,7 +26,7 @@ This component is used to combine multiple query criteria together and extract s
 | **Depth(D)** <br> *How many layers of nested objects to search?* | 
 
 
-### Query
+## Query
 This component runs the query and outputs the results. Currently, only the deepest layer of the query is returned. (This will change soon to return all of the objects in all the query layers)
 
 ![Query Component](./assets/QueryComponent.png "Query Component")
@@ -42,12 +40,12 @@ This component runs the query and outputs the results. Currently, only the deepe
 | | **out** <br> *Raw output of the query. (for debugging)*
 
 
-## BCF Plugin
+# BCF Plugin
 
-### Part
+## Part
 
-### Sheet
+## Sheet
 
-### Project
+## Project
 
-### Sheets
+## Sheets
