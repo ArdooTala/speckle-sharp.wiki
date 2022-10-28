@@ -97,7 +97,7 @@ This component is used for creating and accessing project streams on a *Speckle*
 ## Sheets
 This component is used for creating and accessing the **Sheets** streams on the server. It can also validate the sheets and report the errors and list of parts in nested in each sheet.
 
-![Query Component](./assets/components/QueryComponent.png "Query Component")
+![Query Component](./assets/components/SheetsComponent.png "Query Component")
 
 | Inputs | Outputs
 | ---|---
@@ -111,7 +111,7 @@ This component is used for creating and accessing the **Sheets** streams on the 
 ## Update Project
 This component is used for moving specific **Part**s in a project to a specific branch. It automatically removes the **Part** from any other branch.
 
-![Query Component](./assets/components/QueryComponent.png "Query Component")
+![Query Component](./assets/components/UpdateProjectComponent.png "Query Component")
 
 | Inputs | Outputs
 | ---|---
@@ -124,7 +124,7 @@ This component is used for moving specific **Part**s in a project to a specific 
 ## Update Sheet
 This component is used for moving a specific **Sheet** to the **Done** branch.
 
-![Query Component](./assets/components/QueryComponent.png "Query Component")
+![Query Component](./assets/components/UpdateSheetComponent.png "Query Component")
 
 | Inputs | Outputs
 | ---|---
@@ -133,3 +133,13 @@ This component is used for moving a specific **Sheet** to the **Done** branch.
 | **Thickness(T)** <br> *Thickness of the sheet to be moved.*
 | **Sheet(S)** <br> *Name of the sheet to be moved to **Done** branch.*
 
+| Inputs ||
+| --- | --- |
+| **Account(A)** | *The Speckle Account to use for this transaction.*
+| **Material(M)** | *Material of the sheet to be moved.*
+| **Thickness(T)** | *Thickness of the sheet to be moved.*
+| **Sheet(S)** | *Name of the sheet to be moved to **Done** branch.*
+
+| Outputs ||
+| ---|---
+| **Info(I)** | *ID of the commits that were made for this update.*
