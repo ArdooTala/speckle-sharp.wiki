@@ -1,36 +1,36 @@
-There are 3 main components when using this system that the user normally interacts with. These components are
+There are three main components when using this system that the user normally interacts with. These components are
 
 - **Parts**  
-  As the name suggests, each parts represents one part that requires machining.
+  As the name suggests, each part represents one part that requires machining.
 
 - **Projects**  
-  Each projects consists of a list of parts and keeps the track of the parts' status.
+  Each project consists of a list of parts and keeps track of the parts' status.
 
 - **Sheets**  
   Sheets consist of a set of parts from one or more projects that are nested and ready to be machined out of a board with a specific material and thickness.
 
-These components are the building blocks of a workflows that enables managing multiple machining projects at the same time.
+These components are the building blocks of the workflow that enables managing multiple machining projects at the same time.
 
 # Parts
 
-As the name suggests, each parts represents one part that requires machining. Each part consists of the geometry of the part, plus the properties of the part such as material and thickness, as well as metadata information like production deadline, which project they belong to, and the client who has requested the part.
+As the name suggests, each part represents one part that requires machining. Each part consists of the geometry of the part, plus the properties of the part such as material and thickness, as well as metadata information like production deadline, which project they belong to, and the client who has requested the part.
 
 ## Creating Parts
 
-To create a machining _Part_ (refered to as **_Part_** in this document), use the **Part** component in Grasshopper. The component outputs a **Part** object when all the mandatory inputs are provided.
+To create a machining _Part_ (referred to as **_Part_** in this document), use the **Part** component in Grasshopper. The component outputs a **Part** object when all the mandatory inputs are provided.
 
 ![Creating Part Object](./assets/CreatePart.png "Creating Part Object")
 
-## Expanding a Part
+## Expanding Parts
 
 A part object can be expanded as a normal _Speckle_ object using the _Deconstruct Speckle Object (DSO)_ component in Grasshopper. An alternative to this is accessing the `Part`'s properties using a _Python_ component.
 
 ## Modifying Parts
 
-Since the **Part** object implements the Speckle `Base` object, it can be accessed or modified in the same way. Please be advised that modifying a part will not result a new object and the changes will be applied globally. Therefore, it is recommended to make a duplicate of a part before modifying it.
+Since the **Part** object implements the Speckle `Base` object, it can be accessed or modified in the same way as one. Please be advised that modifying a part will not result in a new object, and the changes will be applied globally. Therefore, it is recommended to make a duplicate of a part before modifying it.
 
 > **_Note_**  
-> Same as a `Base` object, a `Part` object is normally immutable. Modifying a `Part`'s properties will generate a new object with a new Speckle ID when sent to the server. However, this system uses the object's `part_name` property as its identifier.
+> Same as the `Base` objects, `Part` objects are normally immutable. Modifying a `Part`'s properties will generate a new object with a new Speckle ID when sent to the server. However, this system uses the object's `part_name` property as its identifier.
 
 # Projects
 
@@ -55,6 +55,12 @@ The _Streams_ can be managed both through the _Web App_ and from inside Grasshop
 The **Project** component has a **Create** button on it. When pressed, it create a project with the name that is provided as the second input (considering that another project with that name does not already exist) and will create all the four required branches automatically. Also, if the project does already exist, it will check for the four required branches in that stream and if any of them is missing, it will add it to the stream.  
 Please note that when you input a project's name that does not exist, the component will turn red to indicate an error. It is the designed behavior and the **Create** button will still be active. The component will turn white after the button is pressed and the project is successfully created.
 
+## Adding parts to a Project
+
+After creating **Parts**, they can be added to any project. All the **Part**s should be added to the `main` branch of the stream first. `main` branch acts as a complete list of **Part**s in a stream. After that, in order to queue them for the nesting process, the **Part**s should be added to the `uploaded` branch as well. The nesting process will only take the parts from the `uploaded` branch of each stream and will move them to the `nested` branch after they are nested in sheets.
+
+![Uploading Parts to a Project](./assets/UploadingParts.png "Uploading Parts to a Project")
+
 ## Accessing a Projects Stream
 
 The easiest way to access a project is using the **Project** component in Grasshopper. To get the project's stream and its branches, a user account (with required access) and **ID/URL** (the name) of the project(s) should be provided. The component will return the _Stream ID_ of the project and all of its branches, plus the _URL_ of each branch in the same order of the branch names. If multiple project names are provided, the output data will be structured accordingly.
@@ -62,11 +68,7 @@ The easiest way to access a project is using the **Project** component in Grassh
 ![Accessing One Project](./assets/GettingOneProject.png "Accessing One Project")
 ![Accessing Multiple Projects](./assets/GettingMultiProjects.png "Accessing Multiple Projects")
 
-## Adding parts to a Project
-
-After creating **Parts**, they can be added to any project. All the **Part**s should be added to the `main` branch of the stream first. `main` branch acts as a complete list of **Part**s in a stream. After that, in order to queue them for the nesting process, the **Part**s should be added to the `uploaded` branch as well. The nesting process will only take the parts from the `uploaded` branch of each stream and will move them to the `nested` branch after they are nested in sheets.
-
-![Uploading Parts to a Project](./assets/UploadingParts.png "Uploading Parts to a Project")
+## Modifying a Project
 
 ## Validating a Project
 
@@ -84,6 +86,8 @@ Here is the list of the validations:
 
 ## Syncing a Project
 
+**Projects** component has a button named **_Sync_**, that enables synchrinizing a project with the **sheets** stream. When pressed, it checks for all the parts in the `main` branch of the project's stream, and copies each part to its corresponding branch based on if it is nested in a sheet or not, or if the sheet is already machined or still in queue for machining. This operation will make a commit to all the branches of the project's stream except for the `main` branch. This can fix most of the errors that make a project invalid.
+
 ## Removing a Project
 
 To completely remove a project, use the _Speckle Web App_ to delete the project's stream. Open the stream in the _Web App_ and using the **Settings** panel of the stream, press **Permanently Delete Stream**. _Speckle_ will ask you to type in the name of the stream to prevent accidental deleting of a project.
@@ -92,4 +96,14 @@ To completely remove a project, use the _Speckle Web App_ to delete the project'
 
 # Sheets
 
-To be documented
+Sheets consist of a set of parts from one or more projects that are nested and ready to be machined out of a board with a specific material and thickness.
+
+## Creating Sheets
+
+## Expanding Sheets
+
+## Accessing Sheets
+
+## Validating Sheets
+
+## Marking Sheets as Completed
