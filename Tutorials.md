@@ -17,7 +17,7 @@ As the name suggests, each part represents one part that requires machining. Eac
 
 ## Creating Parts
 
-To create a machining _Part_ (referred to as **_Part_** in this document), use the **Part** component in Grasshopper. The component outputs a **Part** object when all the mandatory inputs are provided.
+To create a `Part` object in Grasshopper, use the **Part** component of the **BCF GH Plugin**. This component outputs a `Part` object when all the mandatory inputs are provided.
 
 ![Creating Part Object](./assets/CreatePart.png "Creating Part Object")
 
@@ -96,14 +96,27 @@ To completely remove a project, use the _Speckle Web App_ to delete the project'
 
 # Sheets
 
-Sheets consist of a set of parts from one or more projects that are nested and ready to be machined out of a board with a specific material and thickness.
+A `Sheet` object consist of a set of parts from one or more projects that are nested and ready to be machined out of a board with a specific material and thickness. Aprat from the list of parts and sheet's properties such as material and thickness, a sheet object also includes metadata information such as deadline, nesting efficiency, and the spacing between the nested parts.
 
 ## Creating Sheets
 
+To create a `Sheet` object in Grasshopper, use the **Sheet** component of the **BCF GH Plugin**. This component outputs a `Sheet` object when all the mandatory inputs are provided.
+
+![Creating Sheet Object](./assets/CreateSheet.png "Creating Sheet Object")
+
 ## Expanding Sheets
 
-## Accessing Sheets
+A `Sheet` object can be expanded as a normal _Speckle_ object using the _Deconstruct Speckle Object (DSO)_ component in Grasshopper. An alternative to this is accessing the `Sheet`'s properties using a _Python_ component.
+
+## Accessing Sheets Stream
+
+The easiest way to access the `sheets` stream is using the **Sheets** component in Grasshopper. To get the a specific branch of the stream, a user account (with required access) and _material_ and _thickness_ of the intended sheet should be provided. The **Branch [B]** input of this component defines if it should access the sheets in the `queue` branch or the `done` branch. The component will return the _Stream ID_ of the `sheets` stream and the _URL_ of the intended branch. The component can optionally also return names of the sheets in that specific branch and parts that are nested in each sheet.
 
 ## Validating Sheets
 
+The **Sheets** component in Grasshopper has an input named **Validate [V]** that takes a boolean as the input which is **False** by default. If set to **True**, the component will scan all the sheets from the specified branch and runs a set of validation checks on them.  
+When validated, the component outputs any errors or problems that are found, as well as the names of the sheets in that specific branch, and parts that are nested in each sheet. (only if it is valid).
+
 ## Marking Sheets as Completed
+
+When a sheet goes for machining, it is moved from the `queue/` branch of the `sheets` stream, to the `done` branch. This indicates that the sheet is machined and all the parts nested in that sheet should move to the `done` branch of their corresponding project's stream. This update can be done using the **Update Sheet** component in Grasshopper. This component
