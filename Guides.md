@@ -2,8 +2,10 @@ There are 3 main components when using this system that the user normally intera
 
 - **Parts**  
   As the name suggests, each parts represents one part that requires machining.
+
 - **Projects**  
   Each projects consists of a list of parts and keeps the track of the parts' status.
+
 - **Sheets**  
   Sheets consist of a set of parts from one or more projects that are nested and ready to be machined out of a board with a specific material and thickness.
 
@@ -32,7 +34,26 @@ Since the **Part** object implements the Speckle `Base` object, it can be access
 
 # Projects
 
-Each machining project has one dedicated _Stream_ with four branches: `main`, `uploaded`, `nested`, and `done`. The _Streams_ can be managed both through the _Web App_ and from inside Grasshopper using the **Project** component of **BCF Plugin**.
+Each projects consists of a list of parts and keeps the track of the parts' status. Each project is in fact a dedicated _Stream_ with at least four branches:
+
+- **main**  
+  The _main_ branch keeps track of all the parts in a project. It is considered as the main reference for all the project parts.
+
+- **uploaded**  
+  This branch holds a duplicate of all the parts in the main branch that have not been nested into any sheets yet.
+
+- **nested**  
+  This branch holds a duplicate of all the parts in the main branch that have been already nested in a sheet.
+
+- **done**  
+  This branch holds a duplicate of all the parts in the main branch that have been nested in a sheet that is already machined. In other words, it is the list of parts that are already produced.
+
+The _Streams_ can be managed both through the _Web App_ and from inside Grasshopper using the **Project** component of **BCF Plugin**.
+
+## Creating an empty Project
+
+The **Project** component has a **Create** button on it. When pressed, it create a project with the name that is provided as the second input (considering that another project with that name does not already exist) and will create all the four required branches automatically. Also, if the project does already exist, it will check for the four required branches in that stream and if any of them is missing, it will add it to the stream.  
+Please note that when you input a project's name that does not exist, the component will turn red to indicate an error. It is the designed behavior and the **Create** button will still be active. The component will turn white after the button is pressed and the project is successfully created.
 
 ## Accessing a Projects Stream
 
@@ -40,17 +61,6 @@ The easiest way to access a project is using the **Project** component in Grassh
 
 ![Accessing One Project](./assets/GettingOneProject.png "Accessing One Project")
 ![Accessing Multiple Projects](./assets/GettingMultiProjects.png "Accessing Multiple Projects")
-
-## Creating an empty Project
-
-The **Project** component has a **Create** button on it. When pressed, it create a project with the name that is provided as the second input (considering that another project with that name does not already exist) and will create all the four required branches automatically. Also, if the project does already exist, it will check for the four required branches in that stream and if any of them is missing, it will add it to the stream.  
-Please note that when you input a project's name that does not exist, the component will turn red to indicate an error. It is the designed behavior and the **Create** button will still be active. The component will turn white after the button is pressed and the project is successfully created.
-
-## Removing a Project
-
-To completely remove a project, use the _Speckle Web App_ to delete the project's stream. Open the stream in the _Web App_ and using the **Settings** panel of the stream, press **Permanently Delete Stream**. _Speckle_ will ask you to type in the name of the stream to prevent accidental deleting of a project.
-
-![Removing a Project](./assets/DeletingProject.png "Removing a Project")
 
 ## Adding parts to a Project
 
@@ -71,6 +81,14 @@ Here is the list of the validations:
 - Validation 1
 - Validation 2
 - Validation 3
+
+## Syncing a Project
+
+## Removing a Project
+
+To completely remove a project, use the _Speckle Web App_ to delete the project's stream. Open the stream in the _Web App_ and using the **Settings** panel of the stream, press **Permanently Delete Stream**. _Speckle_ will ask you to type in the name of the stream to prevent accidental deleting of a project.
+
+![Removing a Project](./assets/DeletingProject.png "Removing a Project")
 
 # Sheets
 
