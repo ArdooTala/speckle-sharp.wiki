@@ -12,14 +12,6 @@ Nesting parts into sheets include
 
 In order to
 
-# Query System
-
-**Speckle Query** is a part of the Grasshopper plugin that has been developed for this project. It enables the user to generate and run **GraphQL** queries on the streams and branches, from inside the Grasshopper.
-
-## Simple Queries
-
-## Nested Queries
-
 # Users Management
 
 To be documented
