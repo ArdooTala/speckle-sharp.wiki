@@ -1,10 +1,34 @@
+There are 3 main components when using this system that the user normally interacts with. These components are
+
+- **Parts**  
+  As the name suggests, each parts represents one part that requires machining.
+- **Projects**  
+  Each projects consists of a list of parts and keeps the track of the parts' status.
+- **Sheets**  
+  Sheets consist of a set of parts from one or more projects that are nested and ready to be machined out of a board with a specific material and thickness.
+
+These components are the building blocks of a workflows that enables managing multiple machining projects at the same time.
+
 # Parts
 
-## Creating Machining Parts
+As the name suggests, each parts represents one part that requires machining. Each part consists of the geometry of the part, plus the properties of the part such as material and thickness, as well as metadata information like production deadline, which project they belong to, and the client who has requested the part.
 
-To create a machining _Part_ (refered to as **_Part_** in this document), use the **Part** component in Grasshopper. The **Part** component has multiple mandatory inputs and some optional inputs. The component outputs a **Part** object when all the mandatory inputs are provided.
+## Creating Parts
+
+To create a machining _Part_ (refered to as **_Part_** in this document), use the **Part** component in Grasshopper. The component outputs a **Part** object when all the mandatory inputs are provided.
 
 ![Creating Part Object](./assets/CreatePart.png "Creating Part Object")
+
+## Expanding a Part
+
+A part object can be expanded as a normal _Speckle_ object using the _Deconstruct Speckle Object (DSO)_ component in Grasshopper. An alternative to this is accessing the `Part`'s properties using a _Python_ component.
+
+## Modifying Parts
+
+Since the **Part** object implements the Speckle `Base` object, it can be accessed or modified in the same way. Please be advised that modifying a part will not result a new object and the changes will be applied globally. Therefore, it is recommended to make a duplicate of a part before modifying it.
+
+> **_Note_**  
+> Same as a `Base` object, a `Part` object is normally immutable. Modifying a `Part`'s properties will generate a new object with a new Speckle ID when sent to the server. However, this system uses the object's `part_name` property as its identifier.
 
 # Projects
 

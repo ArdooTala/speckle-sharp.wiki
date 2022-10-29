@@ -1,5 +1,3 @@
-# Workflows
-
 The goal of this workflow is to enable managing multiple machining projects at the same time. This requires operations such as storing, accessing, nesting and tracking machining parts accross multiple projects conveniently through an standard workflow.
 
 ## Creating Parts and Projects

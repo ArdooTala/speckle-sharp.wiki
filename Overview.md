@@ -63,7 +63,7 @@ For this project, a custom kit named `BCF Kit` has been developed that adds cust
 
 ### BCF_Part
 
-It is an extended `Base` object that represents a single part to be machined. It has the following fields:
+It is an extended `Base` object that represents a single part that needs machining. It has the following fields:
 
 | Field        | Type    | Usage                                     |
 | ------------ | ------- | ----------------------------------------- |
@@ -78,7 +78,7 @@ It is an extended `Base` object that represents a single part to be machined. It
 | client       | text    | The client who has ordered this part      |
 
 > **_Note_**  
-> Must be the same as the project's `stream` name
+> _Project_name_ must be the same as the project's `stream` name
 
 > **_Note_**  
 > Currently, only a single Brep is accepted as the part's geometry.
