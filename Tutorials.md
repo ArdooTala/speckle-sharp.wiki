@@ -119,4 +119,5 @@ When validated, the component outputs any errors or problems that are found, as 
 
 ## Marking Sheets as Completed
 
-When a sheet goes for machining, it is moved from the `queue/` branch of the `sheets` stream, to the `done` branch. This indicates that the sheet is machined and all the parts nested in that sheet should move to the `done` branch of their corresponding project's stream. This update can be done using the **Update Sheet** component in Grasshopper. This component
+When a sheet goes for machining, it is moved from the `queue/` branch of the `sheets` stream, to the `done` branch. This indicates that the sheet is machined and all the parts nested in that sheet should move to the `done` branch of their corresponding project's stream.  
+This update can be done using the **Update Sheet** component in Grasshopper. This component takes the material, thickness, and name of the sheet to be moved and updates the branches accordingly. It also updates the projects' streams of all the parts that are nested in that sheet, by moving those parts from the `nested` branch to the `done` branch.
