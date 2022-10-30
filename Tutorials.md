@@ -55,6 +55,9 @@ The _Streams_ can be managed both through the _Web App_ and from inside Grasshop
 The **Project** component has a **Create** button on it. When pressed, it create a project with the name that is provided as the second input (considering that another project with that name does not already exist) and will create all the four required branches automatically. Also, if the project does already exist, it will check for the four required branches in that stream and if any of them is missing, it will add it to the stream.  
 Please note that when you input a project's name that does not exist, the component will turn red to indicate an error. It is the designed behavior and the **Create** button will still be active. The component will turn white after the button is pressed and the project is successfully created.
 
+![Creating a Project](assets/Tutorials/AddProject-Before.png "Creating a Project")
+![Creating a Project](assets/Tutorials/AddProject-After.png "Creating a Project")
+
 ## Adding parts to a Project
 
 After creating **Parts**, they can be added to any project. All the **Part**s should be added to the `main` branch of the stream first. `main` branch acts as a complete list of **Part**s in a stream. After that, in order to queue them for the nesting process, the **Part**s should be added to the `uploaded` branch as well. The nesting process will only take the parts from the `uploaded` branch of each stream and will move them to the `nested` branch after they are nested in sheets.
@@ -70,12 +73,15 @@ The easiest way to access a project is using the **Project** component in Grassh
 
 ## Modifying a Project
 
+![ModifyProject](assets/Tutorials/ModifyProject.png "ModifyProject")
+
 ## Validating a Project
 
 The **Project** component in Grasshopper has an input named **Validate [V]** that takes a boolean as the input which is **False** by default. If set to **True**, the component will retrieve all the parts from different branches in the stream and will do a set of validation checks.  
 When validated, the component outputs any errors or problems that are found, as well as the list of all the **Part** names in the project (only if project is valid).
 
 ![ValidateProject](assets/Tutorials/ValidateProject.png "ValidateProject")
+![Validation Error](assets/Tutorials/ValidateProject-False.png "Validation Error")
 
 Here is the list of the validations:
 
