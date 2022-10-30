@@ -75,8 +75,7 @@ The easiest way to access a project is using the **Project** component in Grassh
 The **Project** component in Grasshopper has an input named **Validate [V]** that takes a boolean as the input which is **False** by default. If set to **True**, the component will retrieve all the parts from different branches in the stream and will do a set of validation checks.  
 When validated, the component outputs any errors or problems that are found, as well as the list of all the **Part** names in the project (only if project is valid).
 
-![Project Validation](./assets/ProjectValidation.png "Project Validation")
-![Invalid Project](./assets/InvalidProject.png "Invalid Project")
+![ValidateProject](assets/Tutorials/ValidateProject.png "ValidateProject")
 
 Here is the list of the validations:
 
