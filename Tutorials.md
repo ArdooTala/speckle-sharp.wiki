@@ -19,7 +19,7 @@ As the name suggests, each part represents one part that requires machining. Eac
 
 To create a `Part` object in Grasshopper, use the **Part** component of the **BCF GH Plugin**. This component outputs a `Part` object when all the mandatory inputs are provided.
 
-![Creating Part Object](./assets/CreatePart.png "Creating Part Object")
+![Creating Part Object](assets/Tutorials/CreatingParts.png "Creating Part Object")
 
 ## Expanding Parts
 
@@ -55,14 +55,13 @@ The _Streams_ can be managed both through the _Web App_ and from inside Grasshop
 The **Project** component has a **Create** button on it. When pressed, it create a project with the name that is provided as the second input (considering that another project with that name does not already exist) and will create all the four required branches automatically. Also, if the project does already exist, it will check for the four required branches in that stream and if any of them is missing, it will add it to the stream.  
 Please note that when you input a project's name that does not exist, the component will turn red to indicate an error. It is the designed behavior and the **Create** button will still be active. The component will turn white after the button is pressed and the project is successfully created.
 
-![Creating a Project](assets/Tutorials/AddProject-Before.png "Creating a Project")
-![Creating a Project](assets/Tutorials/AddProject-After.png "Creating a Project")
+![Creating a Project](assets/Tutorials/AddProject.png "Creating a Project")
 
 ## Adding parts to a Project
 
 After creating **Parts**, they can be added to any project. All the **Part**s should be added to the `main` branch of the stream first. `main` branch acts as a complete list of **Part**s in a stream. After that, in order to queue them for the nesting process, the **Part**s should be added to the `uploaded` branch as well. The nesting process will only take the parts from the `uploaded` branch of each stream and will move them to the `nested` branch after they are nested in sheets.
 
-![Uploading Parts to a Project](./assets/UploadingParts.png "Uploading Parts to a Project")
+![Uploading Parts to a Project](assets/Tutorials/AddPartsToProject.png "Uploading Parts to a Project")
 
 ## Accessing a Projects Stream
 
