@@ -70,7 +70,9 @@ The easiest way to access a project is using the **Project** component in Grassh
 ![Accessing One Project](./assets/GettingOneProject.png "Accessing One Project")
 ![Accessing Multiple Projects](./assets/GettingMultiProjects.png "Accessing Multiple Projects")
 
-## Modifying a Project
+## Updating a Project
+
+Each project keeps track of the parts' status by copying them from the `main` branch to one of the three `uploaded`, `nested`, and `done` branch. The **Update Project** component in Grasshopper enables the user to set the status of the parts in a project. This component copies the defined part into the designated branch and will also remove them from any other branch if required.
 
 ![ModifyProject](assets/Tutorials/ModifyProject.png "ModifyProject")
 
@@ -81,12 +83,6 @@ When validated, the component outputs any errors or problems that are found, as 
 
 ![ValidateProject](assets/Tutorials/ValidateProject.png "ValidateProject")
 ![Validation Error](assets/Tutorials/ValidateProject-False.png "Validation Error")
-
-Here is the list of the validations:
-
-- Validation 1
-- Validation 2
-- Validation 3
 
 ## Syncing a Project
 
