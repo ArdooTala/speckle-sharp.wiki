@@ -23,7 +23,14 @@ Each query layer has one or more **Query Parameters**. These parameters are comb
 
 ## Query Results
 
-A query will return a _JSON_ fromatted string with the same structure as the query that was executed. The requested fields of each layer are tagged with `result_layer*` key where the \* represents the layer's 1-based index number. The query system also has a utility function that helps parsing the _JSON_ results and extract the results of a specific layer.
+The **Query** component in grasshopper returns the **Stream ID** of the queried stream, **Object ID**s of all the objects in the stream that met the criteria, and **URL** of all those objects. The component also return the **Fields** that has been requested from the last query layer.
+
+In order to access the **Fields** that have been requested from other layers, the **Query Result** component can be used. This component takes the **out** output from the **Query** component and the layer number to extract the **Fields** from as the input. The component then returns the **Objecct ID** of all the objects in that layer that met the criteria, the **Fields** that have been requested from those objects, and the **Fields** that were requested from the next layer objects. This last output is especially usefull for matching the children with their parent object.
+
+> **Note**  
+> Each query layer returns all the objects in that layer that meet the criteria, despite if they have any children that match the next query layer.
+
+In C#, a query will return a _JSON_ fromatted string with the same structure as the query that was executed. The requested fields of each layer are tagged with `result_layer*` key where the \* represents the layer's 1-based index number. The query system also has a utility function that helps parsing the _JSON_ results and extract the results of a specific layer.
 
 # Examples
 
@@ -38,6 +45,8 @@ This is an example query in Grasshopper that searches for all the objects with a
 This is an example query in Grasshopper that searches for all the objects with a specific `sheet_name` field and then looks for all the children of that object that their `speckle_type` field equals _BCFKit.Types.BCFPart_.
 
 ![ExampleNestedQuery](assets/Query/ExampleNestedQuery.png "ExampleNestedQuery")
+
+## Finding the Parent of an Object
 
 ## Nested Query Ecample (C#)
 
